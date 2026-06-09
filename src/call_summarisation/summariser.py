@@ -14,7 +14,15 @@ EXAMPLE_LIMITS = {
     "okay": 2,
     "bad": 2,
 }
+EXAMPLE_INSTRUCTIONS = {
+    "good": "Imitate the accuracy, structure, and level of detail.",
+    "okay": "This is mostly acceptable but has issues. Avoid the feedback points.",
+    "bad": "This is a poor summary. Do not repeat the mistakes in the feedback.",
+}
 MAX_EXAMPLE_TRANSCRIPT_CHARS = 4000
+MODEL = "~openai/gpt-latest"
+MAX_TOKENS = 1000
+TEMPERATURE = 0.2
 
 
 def get_openai_client():
@@ -37,9 +45,9 @@ def summarise_transcript(transcript):
 def ask_model(prompt):
     client = get_openai_client()
     response = client.chat.completions.create(
-        model="~openai/gpt-latest",
-        max_tokens=1000,
-        temperature=0.7,
+        model=MODEL,
+        max_tokens=MAX_TOKENS,
+        temperature=TEMPERATURE,
         messages=[
             {
                 "role": "user",
@@ -71,7 +79,6 @@ def example_sort_key(path):
 
 def load_examples(examples_dir=EXAMPLES_DIR, limits=EXAMPLE_LIMITS):
     examples = []
-
     for state, limit in limits.items():
         transcript_paths = sorted(
             examples_dir.glob(f"{state}-*-transcript.txt"),
@@ -92,13 +99,7 @@ def load_examples(examples_dir=EXAMPLES_DIR, limits=EXAMPLE_LIMITS):
             )
             summary = read_file(summary_path)
             feedback = read_file(feedback_path)
-
-            if state == "good":
-                instruction = "Imitate the accuracy, structure, and level of detail."
-            elif state == "okay":
-                instruction = "This is mostly acceptable but has issues. Avoid the feedback points."
-            else:
-                instruction = "This is a poor summary. Do not repeat the mistakes in the feedback."
+            instruction = EXAMPLE_INSTRUCTIONS[state]
 
             examples.append(f"""
 Example: {prefix}

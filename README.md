@@ -32,3 +32,41 @@ Run unit tests:
 ```bash
 python -m pytest
 ```
+
+
+## Advanced configuration
+
+Model settings are configured in `src/call_summarisation/summariser.py`.
+
+Change the model:
+
+```python
+MODEL = "~openai/gpt-latest"
+```
+
+Change the temperature:
+
+```python
+TEMPERATURE = 0.2
+```
+
+Lower temperatures are better for factual summaries. 
+
+Change the maximum tokens to be used:
+
+```python
+MAX_TOKENS = 1000
+```
+
+Change how many examples are included in the prompt:
+
+```python
+EXAMPLE_LIMITS = {
+    "good": 3,
+    "okay": 2,
+    "bad": 2,
+}
+```
+
+Including more examples gives the model more guidance, but increases prompt
+size and cost.
