@@ -94,3 +94,7 @@ size and cost.
 Passing directories of files to-summarise should be supported
 
 Passing directores of files to evaluator should be supported
+
+Improved way of displaying evaluations in an evaluation report document
+
+CLI command support of advanced configuration parameterization
