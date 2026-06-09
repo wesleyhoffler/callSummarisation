@@ -182,6 +182,10 @@ def build_prompt(transcript, examples):
     {examples}
     </examples>
 
+    Only include facts explicitly stated in the transcript. Do not infer, assume, or fill gaps. If a detail is unclear, omit it or say "Not discussed".
+
+    Do not include Liability Summary, Negotiation Summary, Vehicle Damage, Injury, or Property unless the transcript contains explicit discussion of that topic.
+
     Now summarise only this new transcript:
 
     Transcript:

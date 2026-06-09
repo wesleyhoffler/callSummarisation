@@ -25,6 +25,13 @@ Run the CLI:
 ```bash
 call-summarisation --help
 call-summarisation path/to/transcript.txt
+call-summarisation summarise path/to/transcript.txt
+```
+
+Evaluate a summary against a transcript:
+
+```bash
+call-summarisation evaluate path/to/transcript.txt path/to/summary.txt
 ```
 
 Run unit tests:
