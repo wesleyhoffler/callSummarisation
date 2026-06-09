@@ -25,5 +25,4 @@ Run the CLI:
 ```bash
 call-summarisation --help
 call-summarisation path/to/transcript.txt
-call-summarisation transcript path/to/transcript.txt
 ```
