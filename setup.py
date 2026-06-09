@@ -12,6 +12,11 @@ setup(
         "openai>=1,<2",
         "python-dotenv>=1,<2",
     ],
+    extras_require={
+        "dev": [
+            "pytest>=8,<9",
+        ],
+    },
     entry_points={
         "console_scripts": [
             "call-summarisation=call_summarisation.cli:main",

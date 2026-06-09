@@ -15,7 +15,7 @@ source .venv/bin/activate
 Install the project in editable mode:
 
 ```bash
-python -m pip install -e .
+python -m pip install -e ".[dev]"
 ```
 
 Runtime dependencies are listed in `setup.py`.
@@ -25,4 +25,10 @@ Run the CLI:
 ```bash
 call-summarisation --help
 call-summarisation path/to/transcript.txt
+```
+
+Run unit tests:
+
+```bash
+python -m pytest
 ```
