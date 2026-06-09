@@ -92,4 +92,5 @@ size and cost.
 ## TODO
 
 Passing directories of files to-summarise should be supported
+
 Passing directores of files to evaluator should be supported
