@@ -1,11 +1,7 @@
-import os
 import re
 from pathlib import Path
 
-from dotenv import load_dotenv
-from openai import OpenAI
-
-load_dotenv()
+from call_summarisation.model_client import ask_model
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 EXAMPLES_DIR = PROJECT_ROOT / "bb-hiring-call-summary" / "examples"
@@ -21,20 +17,6 @@ EXAMPLE_INSTRUCTIONS = {
     "bad": "This is a poor summary. Do not repeat the mistakes in the feedback.",
 }
 MAX_EXAMPLE_TRANSCRIPT_CHARS = 4000
-MODEL = "~openai/gpt-latest"
-MAX_TOKENS = 1000
-TEMPERATURE = 0.2
-
-
-def get_openai_client():
-    api_key = os.getenv("OPENROUTER_API_KEY")
-    if not api_key:
-        raise ValueError("OPENROUTER_API_KEY environment variable is not set")
-
-    return OpenAI(
-        base_url="https://openrouter.ai/api/v1",
-        api_key=api_key,
-    )
 
 
 def summarise_transcript(transcript):
@@ -52,22 +34,6 @@ def save_summary(transcript_path, summary, output_dir=SUMMARISED_DIR):
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(f"{summary.rstrip()}\n", encoding="utf-8")
     return output_path
-
-
-def ask_model(prompt, model=MODEL):
-    client = get_openai_client()
-    response = client.chat.completions.create(
-        model=model,
-        max_tokens=MAX_TOKENS,
-        temperature=TEMPERATURE,
-        messages=[
-            {
-                "role": "user",
-                "content": prompt,
-            },
-        ],
-    )
-    return response.choices[0].message.content
 
 
 def read_file(path):

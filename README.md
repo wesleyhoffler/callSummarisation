@@ -48,7 +48,7 @@ python -m pytest
 
 ## Advanced configuration
 
-Model settings are configured in `src/call_summarisation/summariser.py`.
+Model settings are configured in `src/call_summarisation/model_client.py`.
 
 Change the model:
 

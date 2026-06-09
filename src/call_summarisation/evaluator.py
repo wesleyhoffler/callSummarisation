@@ -1,4 +1,4 @@
-from call_summarisation.summariser import ask_model
+from call_summarisation.model_client import ask_model
 
 
 def evaluate_summary(transcript, summary, model=None):
