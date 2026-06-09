@@ -20,6 +20,12 @@ python -m pip install -e ".[dev]"
 
 Runtime dependencies are listed in `setup.py`.
 
+Create required environment variables:
+
+```bash
+export OPENROUTER_API_KEY={YOUR_API_KEY}
+```
+
 Run the CLI:
 
 ```bash
