@@ -17,7 +17,7 @@ EXAMPLE_LIMITS = {
 MAX_EXAMPLE_TRANSCRIPT_CHARS = 4000
 
 
-def get_client():
+def get_openai_client():
     api_key = os.getenv("OPENROUTER_API_KEY")
     if not api_key:
         raise ValueError("OPENROUTER_API_KEY environment variable is not set")
@@ -29,26 +29,24 @@ def get_client():
 
 
 def summarise_transcript(transcript):
-    return prompt(transcript)
+    examples = load_examples()
+    prompt = build_prompt(transcript, examples)
+    return ask_model(prompt)
 
 
-def add_user_message(messages, text):
-    messages.append({
-        "role": "user",
-        "content": text
-    })
-
-
-def chat(messages, model, temperature=1.0):
-    params = {
-        "model": model,
-        "max_tokens": 1000,
-        "messages": messages,
-        "temperature": temperature
-    }
-
-    client = get_client()
-    response = client.chat.completions.create(**params)
+def ask_model(prompt):
+    client = get_openai_client()
+    response = client.chat.completions.create(
+        model="~openai/gpt-latest",
+        max_tokens=1000,
+        temperature=0.7,
+        messages=[
+            {
+                "role": "user",
+                "content": prompt,
+            },
+        ],
+    )
     return response.choices[0].message.content
 
 
@@ -71,7 +69,7 @@ def example_sort_key(path):
     return state, int(index)
 
 
-def load_prompt_examples(examples_dir=EXAMPLES_DIR, limits=EXAMPLE_LIMITS):
+def load_examples(examples_dir=EXAMPLES_DIR, limits=EXAMPLE_LIMITS):
     examples = []
 
     for state, limit in limits.items():
@@ -120,10 +118,8 @@ Human feedback:
     return "\n\n---\n\n".join(examples)
 
 
-def prompt(transcript):
-    examples = load_prompt_examples()
-
-    prompt = f"""
+def build_prompt(transcript, examples):
+    return f"""
     You generate structured summaries from insurance calls. Given a transcript of a call, you produce a structured summary in the following format, adhering to the specified rules.
 
     Output Format:
@@ -192,13 +188,3 @@ def prompt(transcript):
     {transcript}
     </transcript>
     """
-
-    messages = []
-    add_user_message(messages, prompt)
-    text = chat(
-        messages,
-        model="~openai/gpt-latest",
-        temperature=0.7,
-    )
-
-    return text
