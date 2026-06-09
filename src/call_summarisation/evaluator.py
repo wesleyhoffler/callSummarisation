@@ -1,9 +1,11 @@
 from call_summarisation.summariser import ask_model
 
 
-def evaluate_summary(transcript, summary):
+def evaluate_summary(transcript, summary, model=None):
     prompt = build_evaluation_prompt(transcript, summary)
-    return ask_model(prompt)
+    if model is None:
+        return ask_model(prompt)
+    return ask_model(prompt, model=model)
 
 
 def build_evaluation_prompt(transcript, summary):

@@ -28,10 +28,15 @@ call-summarisation path/to/transcript.txt
 call-summarisation summarise path/to/transcript.txt
 ```
 
+Summaries are printed to stdout and saved to `bb-hiring-call-summary/summarised`
+using the transcript filename with `-summary` appended, for example
+`1-transcript-summary.txt`.
+
 Evaluate a summary against a transcript:
 
 ```bash
 call-summarisation evaluate path/to/transcript.txt path/to/summary.txt
+call-summarisation evaluate path/to/transcript.txt path/to/summary.txt --model openai/gpt-4o
 ```
 
 Run unit tests:

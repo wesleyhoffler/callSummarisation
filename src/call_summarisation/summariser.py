@@ -9,6 +9,7 @@ load_dotenv()
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 EXAMPLES_DIR = PROJECT_ROOT / "bb-hiring-call-summary" / "examples"
+SUMMARISED_DIR = PROJECT_ROOT / "bb-hiring-call-summary" / "summarised"
 EXAMPLE_LIMITS = {
     "good": 3,
     "okay": 2,
@@ -42,10 +43,21 @@ def summarise_transcript(transcript):
     return ask_model(prompt)
 
 
-def ask_model(prompt):
+def summary_output_path(transcript_path, output_dir=SUMMARISED_DIR):
+    return output_dir / f"{transcript_path.stem}-summary.txt"
+
+
+def save_summary(transcript_path, summary, output_dir=SUMMARISED_DIR):
+    output_path = summary_output_path(transcript_path, output_dir=output_dir)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(f"{summary.rstrip()}\n", encoding="utf-8")
+    return output_path
+
+
+def ask_model(prompt, model=MODEL):
     client = get_openai_client()
     response = client.chat.completions.create(
-        model=MODEL,
+        model=model,
         max_tokens=MAX_TOKENS,
         temperature=TEMPERATURE,
         messages=[

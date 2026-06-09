@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 from call_summarisation.evaluator import evaluate_summary
-from call_summarisation.summariser import summarise_transcript
+from call_summarisation.summariser import save_summary, summarise_transcript
 
 
 def build_summary_parser():
@@ -43,6 +43,10 @@ def build_summary_parser():
         type=Path,
         help="Path to the summary file to evaluate.",
     )
+    evaluate_parser.add_argument(
+        "--model",
+        help="Model to use for evaluation. Defaults to the configured model.",
+    )
 
     return parser
 
@@ -71,12 +75,14 @@ def main(argv=None):
     if args.command == "evaluate":
         transcript = read_text(args.transcript, parser)
         summary = read_text(args.summary, parser)
-        print(evaluate_summary(transcript, summary))
+        print(evaluate_summary(transcript, summary, model=args.model))
         return 0
 
     if args.command == "summarise":
         transcript = read_text(args.transcript, parser)
-        print(summarise_transcript(transcript))
+        summary = summarise_transcript(transcript)
+        save_summary(args.transcript, summary)
+        print(summary)
         return 0
 
     parser.print_help()
